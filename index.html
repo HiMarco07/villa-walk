@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://himarco07.github.io/villa-walk/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eceeea">
+<title>別墅漫遊 · Dong Yi Wan</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="whole">
+<main id="viewer" aria-label="別墅三維模型">
+  <canvas id="model" aria-label="拖曳旋轉模型，進入漫遊可用方向鍵行走"></canvas>
+  <div id="loading" role="status"><i></i>載入別墅模型…</div>
+  <header>
+    <div class="brand">
+      <svg width="42" height="46" viewBox="0 0 42 46" fill="none" aria-hidden="true">
+        <path d="m3 13 18-10 18 10v20L21 43 3 33Z" stroke="currentColor" stroke-width="2.15"/>
+        <path d="M3 13l18 10 18-10M21 43V23M12 38V18L30 8M12 8l18 10v20M3 23l18 10 18-10" stroke="currentColor" stroke-width="2.15"/>
+      </svg>
+      <div>別墅漫遊<small>DONG YI WAN</small></div>
+    </div>
+    <nav class="glass" aria-label="瀏覽模式">
+      <button data-view="whole" aria-pressed="true"><i data-icon="cube"></i>整棟</button>
+      <button data-view="floor" aria-pressed="false"><i data-icon="layers"></i>分層</button>
+      <button data-view="walk" aria-pressed="false"><i data-icon="walk"></i>漫遊</button>
+      <button data-view="decor" aria-pressed="false"><i data-icon="paint"></i>裝修</button>
+      <button data-view="area" aria-pressed="false"><i data-icon="map"></i>周邊</button>
+    </nav>
+    <div class="actions">
+      <button class="glass" id="doors" aria-label="門扇控制" title="門扇控制"><i data-icon="door"></i><span>開關門</span></button>
+      <button class="glass" id="phone" aria-label="手機查看"><i data-icon="qr"></i><span>手機查看</span></button>
+      <button class="glass" id="help" aria-label="操作說明" title="操作說明"><i data-icon="help"></i></button>
+      <button class="glass" id="full" aria-label="全螢幕" title="全螢幕"><i data-icon="full"></i></button>
+    </div>
+  </header>
+  <div id="storeys" class="glass" role="group" aria-label="樓層">
+    <button data-floor="3">天台</button><button data-floor="2">3F</button>
+    <button data-floor="1">2F</button><button data-floor="0">1F</button>
+  </div>
+  <div id="tools" class="glass" role="group" aria-label="視角控制">
+    <button id="closer" aria-label="放大" title="放大"><i data-icon="plus"></i></button>
+    <button id="farther" aria-label="縮小" title="縮小"><i data-icon="minus"></i></button>
+    <hr>
+    <button id="rotate" aria-pressed="false" aria-label="自動旋轉" title="自動旋轉"><i data-icon="orbit"></i></button>
+    <button id="reset" aria-label="重設視角" title="重設視角"><i data-icon="reset"></i></button>
+  </div>
+  <div id="stick" aria-label="移動搖桿"><span></span></div>
+  <button class="glass" id="nearDoor" hidden></button>
+  <span id="home" hidden>本戶</span>
+  <aside id="decor" class="glass" aria-label="裝修工具" hidden>
+    <div class="designRow">
+      <select id="zone" aria-label="裝修區域"></select>
+      <button id="undo" title="復原" aria-label="復原"><i data-icon="undo"></i></button>
+      <button id="redo" title="重做" aria-label="重做"><i data-icon="redo"></i></button>
+      <button id="load" title="匯入方案" aria-label="匯入方案"><i data-icon="load"></i></button>
+      <button id="save" title="匯出方案" aria-label="匯出方案"><i data-icon="save"></i></button>
+      <input id="planFile" type="file" accept=".json" hidden>
+    </div>
+    <div class="designRow" id="tabs"><button>家具</button><button>牆身</button><button>地面</button></div>
+    <div id="tip" role="status"></div>
+    <div id="library"></div>
+    <div id="saveStatus"></div>
+  </aside>
+  <a id="credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>
+  <footer>
+    <div class="locations">
+      <div id="caption"><small id="count"></small><h1 id="location" aria-live="polite"></h1></div>
+      <div class="pager glass">
+        <button id="prev" aria-label="上一個視角"><i data-icon="left"></i></button>
+        <button id="next" aria-label="下一個視角"><i data-icon="right"></i></button>
+      </div>
+    </div>
+    <div id="hint"></div>
+    <button id="scale" title="模型資料"><span></span>圖紙與影像模型</button>
+  </footer>
+</main>
+<dialog id="info">
+  <form method="dialog"><button aria-label="關閉"><i data-icon="close"></i></button></form>
+  <small>DONG YI WAN</small>
+  <h2 id="infoTitle"></h2>
+  <div id="content"></div>
+</dialog>
+<template id="guide">
+  <p><b>裝修</b> 選擇樓層或花園，挑選家具後點地面放置，拖曳物品可以移動。選取後可改色、調尺寸、旋轉或刪除。選好飾面後點牆段或地面，亦可整區套用。切換到漫遊便可走進方案。</p>
+  <p>更改會存在此瀏覽器。用向下箭頭匯出方案，換裝置或網址後用向上箭頭匯入。可按 Ctrl+Z 復原。</p>
+  <p><b>整棟</b> 拖曳旋轉，滾輪或雙指縮放。用滑鼠右鍵拖曳或雙指平移。按左右箭頭可切換前院、後院和屋頂視角。</p>
+  <p><b>分層</b> 選擇樓層即可移除上蓋，從不同角度查看房間和樓梯。</p>
+  <p><b>漫遊</b> 拖曳環顧，按 WASD、方向鍵或推動搖桿行走。可經門洞和樓梯換層，也可用畫面上的箭頭切換位置。</p>
+  <p><b>開關門</b> 點選門扇，或在門前按畫面提示或 E 鍵。站在門的移動範圍內時，退後一步，門就會繼續移動。右上角的門形按鈕可逐扇或整棟開關。</p>
+  <p><b>周邊</b> 拖曳旋轉，按左右箭頭切換街景、後院和鳥瞰視角。漫遊時可打開前院大門走到街上。路網參考 OpenStreetMap，小區內的門牌位置、周邊房屋與植栽依影像推估。</p>
+  <p><b>核對格局</b> 選「漫遊」後切到二樓或三樓，按一次左箭頭可看樓梯旁走道。天台後牆有兩扇窗，按箭頭切換到「後天台」可查看外平台。</p>
+  <p class="note">四層結構參照相鄰戶原始圖紙鏡像校正，門窗另按本戶影像核對。樓板厚度、部分門窗尺寸與庭院邊界仍為估算，請勿用於施工。</p>
+  <p class="note"><a href="https://github.com/IKEA/IKEA3DAssemblyDataset" target="_blank" rel="noopener">IKEA 3D Assembly Dataset</a> © Inter IKEA Systems B.V. 2021。五款模型移除部分零件及材質、簡化網格並重新著色，改編模型沿用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>。其他宜家貨號依<a href="https://github.com/Fr4ncis/ikeahacker" target="_blank" rel="noopener">英國社群尺寸資料</a>繪製示意，外形、顏色及尺寸需另行核對。</p>
+</template>
+<script src="villa.js" defer></script>
+</body>
+</html>
