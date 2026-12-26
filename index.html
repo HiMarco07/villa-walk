@@ -23,6 +23,10 @@
       </svg>
       <div>別墅漫遊<small>DONG YI WAN</small></div>
     </div>
+    <div id="versions" class="glass" role="group" aria-label="建築版本">
+      <button data-after="0" aria-pressed="false">原始建築</button>
+      <button data-after="1" aria-pressed="true">改後建築</button>
+    </div>
     <nav class="glass" aria-label="瀏覽模式">
       <button data-view="whole" aria-pressed="true"><i data-icon="cube"></i>整棟</button>
       <button data-view="floor" aria-pressed="false"><i data-icon="layers"></i>分層</button>
@@ -50,6 +54,15 @@
   </div>
   <div id="stick" aria-label="移動搖桿"><span></span></div>
   <button class="glass" id="nearDoor" hidden></button>
+  <button id="toLift" class="glass" hidden>前往電梯</button>
+  <section id="lift" class="glass" aria-label="電梯" hidden>
+    <strong id="liftStatus" aria-live="polite"></strong>
+    <button id="callLift">呼叫電梯</button>
+    <div id="destinations" role="group" aria-label="選擇目的樓層" hidden>
+      <button data-destination>1F</button><button data-destination>2F</button><button data-destination>3F</button><button data-destination>4F</button>
+      <button id="turnToExit">面向出口</button>
+    </div>
+  </section>
   <span id="home" hidden>本戶</span>
   <aside id="decor" class="glass" aria-label="裝修工具" hidden>
     <div class="designRow">
@@ -85,6 +98,8 @@
   <div id="content"></div>
 </dialog>
 <template id="guide">
+  <p><b>建築版本</b> 選原始建築或改後建築，整棟與分層會保留取景。兩個版本的家具、牆身及地面分開儲存，請切至相同版本再匯入方案。</p>
+  <p><b>電梯</b> 在改後建築的漫遊中可直接前往候梯廳。呼梯後等門打開，向前走進轎廂，再選目的樓層。抵達後按「面向出口」，向前走出。4F 是天台。</p>
   <p><b>裝修</b> 選擇樓層或花園，挑選家具後點地面放置，拖曳物品可以移動。選取後可改色、調尺寸、旋轉或刪除。選好飾面後點牆段或地面，亦可整區套用。切換到漫遊便可走進方案。</p>
   <p>更改會存在此瀏覽器。用向下箭頭匯出方案，換裝置或網址後用向上箭頭匯入。可按 Ctrl+Z 復原。</p>
   <p><b>整棟</b> 拖曳旋轉，滾輪或雙指縮放。用滑鼠右鍵拖曳或雙指平移。按左右箭頭可切換前院、後院和屋頂視角。</p>
@@ -92,7 +107,7 @@
   <p><b>漫遊</b> 拖曳環顧，按 WASD、方向鍵或推動搖桿行走。可經門洞和樓梯換層，也可用畫面上的箭頭切換位置。</p>
   <p><b>開關門</b> 點選門扇，或在門前按畫面提示或 E 鍵。站在門的移動範圍內時，退後一步，門就會繼續移動。右上角的門形按鈕可逐扇或整棟開關。</p>
   <p><b>周邊</b> 拖曳旋轉，按左右箭頭切換街景、後院和鳥瞰視角。漫遊時可打開前院大門走到街上。路網參考 OpenStreetMap，小區內的門牌位置、周邊房屋與植栽依影像推估。</p>
-  <p><b>核對格局</b> 選「漫遊」後切到二樓或三樓，按一次左箭頭可看樓梯旁走道。天台後牆有兩扇窗，按箭頭切換到「後天台」可查看外平台。</p>
+  <p><b>核對格局</b> 改後建築保留毛坯飾面。一樓梯底為 WC 預留空間，二、三樓後房各有兩處陽台出入口，天台保留原有房間。電梯及新增牆體為概念示意，未核驗結構及設備尺寸。</p>
   <p class="note">四層結構參照相鄰戶原始圖紙鏡像校正，門窗另按本戶影像核對。樓板厚度、部分門窗尺寸與庭院邊界仍為估算，請勿用於施工。</p>
   <p class="note"><a href="https://github.com/IKEA/IKEA3DAssemblyDataset" target="_blank" rel="noopener">IKEA 3D Assembly Dataset</a> © Inter IKEA Systems B.V. 2021。五款模型移除部分零件及材質、簡化網格並重新著色，改編模型沿用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>。其他宜家貨號依<a href="https://github.com/Fr4ncis/ikeahacker" target="_blank" rel="noopener">英國社群尺寸資料</a>繪製示意，外形、顏色及尺寸需另行核對。</p>
 </template>
