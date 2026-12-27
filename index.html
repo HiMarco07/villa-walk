@@ -64,6 +64,12 @@
     </div>
   </section>
   <span id="home" hidden>本戶</span>
+  <canvas id="blueprint" aria-label="可編輯平面圖" hidden></canvas>
+  <div id="editBar" class="glass" hidden>
+    <button data-map="0" aria-pressed="true">3D</button><button data-map="1">平面</button><button data-map="2">並排</button>
+    <select id="room" aria-label="聚焦房間"></select>
+    <button id="cut" aria-pressed="false">低牆</button><button id="snap" aria-pressed="true">吸附</button>
+  </div>
   <aside id="decor" class="glass" aria-label="裝修工具" hidden>
     <div class="designRow">
       <select id="zone" aria-label="裝修區域"></select>
@@ -73,7 +79,7 @@
       <button id="save" title="匯出方案" aria-label="匯出方案"><i data-icon="save"></i></button>
       <input id="planFile" type="file" accept=".json" hidden>
     </div>
-    <div class="designRow" id="tabs"><button>家具</button><button>牆身</button><button>地面</button></div>
+    <div class="designRow" id="tabs"><button>家具</button><button>牆身</button><button>地面</button><button>繪圖</button><button>方案</button></div>
     <div id="tip" role="status"></div>
     <div id="library"></div>
     <div id="saveStatus"></div>
@@ -100,8 +106,14 @@
 <template id="guide">
   <p><b>建築版本</b> 選原始建築或改後建築，整棟與分層會保留取景。兩個版本的家具、牆身及地面分開儲存，請切至相同版本再匯入方案。</p>
   <p><b>電梯</b> 在改後建築的漫遊中可直接前往候梯廳。呼梯後等門打開，向前走進轎廂，再選目的樓層。抵達後按「面向出口」，向前走出。4F 是天台。</p>
+  <p><b>設計工作台</b>「平面」可選取、移動和放置家具，並排可同步查看 3D。用房間選單放大單區，低牆模式可看清被外牆遮擋的家具。「繪圖」可點兩下設定線段，或在指定位置加批註及設備。拆改顏色按圖面比對，紅拆藍建，部分分段有差異。</p>
+  <p><b>方案</b> 可在本機保存三個版本。每個版本的報價由你填入，圖上量度、通行及用量均依模型估算，只供討論。分享網頁連結不會同步你的私人方案，換裝置請匯出及匯入。</p>
   <p><b>裝修</b> 選好樓層或花園，按類別、風格或來源篩選，也可用繁簡中文、系列名或貨號搜尋。拖曳預覽能轉動家具，按「放大」可看紋理。點材質色樣可換主材，尺寸與自訂顏色需按「套用尺寸及顏色」。點地面放置後可拖曳移動、旋轉或複製。選好飾面後點牆段或地面，亦可整區套用。切換到漫遊便可走進方案。</p>
-  <p>更改會存在此瀏覽器。用向下箭頭匯出方案，換裝置或網址後用向上箭頭匯入。可按 Ctrl+Z 復原。</p>
+  <p>用向下箭頭匯出方案，向上箭頭匯入。可按 Ctrl+Z 復原。選好地磚，可在「自訂鋪貼」設定磚長寬、縫寬、錯縫和角度。</p>
+  <details><summary>匯出目前視角至 Blender</summary>
+    <p id="renderStatus">在同一視角分別匯出模型與鏡頭。低牆裁切、周邊街景及即時著色效果不會匯出。</p>
+    <div class="designRow"><button class="apply" data-render>GLB</button><button class="apply" data-render>鏡頭 JSON</button></div>
+  </details>
   <p><b>整棟</b> 拖曳旋轉，滾輪或雙指縮放。用滑鼠右鍵拖曳或雙指平移。按左右箭頭可切換前院、後院和屋頂視角。</p>
   <p><b>分層</b> 選擇樓層即可移除上蓋，從不同角度查看房間和樓梯。</p>
   <p><b>漫遊</b> 拖曳環顧，按 WASD、方向鍵或推動搖桿行走。可經門洞和樓梯換層，也可用畫面上的箭頭切換位置。</p>

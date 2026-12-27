@@ -157,8 +157,9 @@ kbd{border:1px solid #b7c4be;border-radius:5px;padding:1px 5px}
 #query{padding:9px 10px 9px 35px;background:white;border-color:#cfdad3;user-select:text;min-width:0}
 #decor #clearFilters{min-width:48px;font-size:13px;color:var(--green);padding:0 0 0 8px}
 #browse select{font-size:14px;height:36px;padding-block:5px}
-#styles,.swatches{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
-#decor #styles button{border-radius:9px;height:32px;font-size:14px;padding:0;min-width:0;white-space:nowrap}
+#styles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:0 0 3px}
+.swatches{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+#decor #styles button{border-radius:9px;height:32px;font-size:13px;padding:0;min-width:0;white-space:nowrap}
 #styles button[aria-pressed=false]{background:#eff2ee}
 #summary{min-height:38px;position:sticky;top:0;z-index:1;background:#fffffc}
 #pages input{appearance:textfield;font:inherit;color:var(--green);background:#f3f4f0;border:1px solid #38594719;border-radius:8px;width:40px;height:26px;text-align:center;user-select:text}
@@ -290,4 +291,35 @@ kbd{border:1px solid #b7c4be;border-radius:5px;padding:1px 5px}
   #lift{bottom:57px;flex-direction:column;gap:0}
   #liftStatus{padding:4px}
   #lift button{height:36px;min-width:36px}
+}
+
+#editBar:not([hidden]){position:absolute;display:flex;align-items:center;gap:3px;padding:5px;border-radius:24px;transform:translateX(-50%);font-size:14px;max-width:98vw}
+#editBar button{height:34px;padding:0 11px;min-width:max-content}
+#editBar select{font:inherit;color:var(--green);min-width:66px;max-width:135px;border:none;background:#eff3ed;padding:7px;border-radius:11px}
+#blueprint{position:absolute;touch-action:none;cursor:crosshair;border-radius:18px;border:1px solid #cfd9cf;box-shadow:0 8px 28px #254e4410}
+#decor #tabs button{min-width:0;padding:0}
+#decor .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding-bottom:5px}
+#decor label,#decor .note{font-size:13px;color:#50645b;line-height:1.55}
+#decor .fields input:not([type=checkbox]),#decor .fields select,#decor .field{font:inherit;width:100%;border-radius:9px;min-width:0;user-select:text;border:1px solid #dbe2db;background:#f8f9f5;color:var(--green);padding:7px;display:block;height:36px}
+#decor .fields input[type=checkbox]{vertical-align:middle}
+#decor details{padding:9px 0;border-bottom:1px solid #dee5de}
+#decor summary{cursor:pointer;font-weight:600;padding:5px 0 9px}
+#decor .buttons{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+#decor .buttons button,#decor .action{background:#edf2ed;color:var(--green);border-radius:10px;padding:0 10px;min-height:34px;height:auto;font-size:14px}
+#decor .buttons [aria-pressed=true],#decor button.action:hover{background:var(--green);color:white}
+#decor .buttons button:disabled{opacity:.42}
+#decor .entry{padding:7px 0;display:flex;align-items:center;gap:3px;border-bottom:1px solid #e0e6dd;font-size:13px}
+#decor .entry span{flex:1;overflow-wrap:anywhere}
+#decor .entry input{width:78px}
+#decor .total{font-weight:650;font-size:20px;color:var(--green)}
+#decor .note{margin:6px 0 10px}
+#decor .designRow select{min-width:0}
+#decor details[open] summary{color:var(--green)}
+#decor .dense{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:7px 0}
+#decor .fields .full{grid-column:1/-1}
+@media(max-width:740px),(max-height:520px){
+  #editBar:not([hidden]){font-size:13px;gap:1px;padding:3px}
+  #editBar button{height:31px;padding:0 6px}
+  #editBar select{max-width:87px;padding:5px}
+  #decor .fields{gap:6px}
 }
