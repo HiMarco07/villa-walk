@@ -53,6 +53,11 @@
     <button id="reset" aria-label="重設視角" title="重設視角"><i data-icon="reset"></i></button>
   </div>
   <div id="stick" aria-label="移動搖桿"><span></span></div>
+  <div id="walkPlans" class="glass" aria-label="同視角對比方案" hidden></div>
+  <button id="radar" aria-label="漫遊小地圖，點按放大或縮小" aria-expanded="false">
+    <span><b id="radarFloor"></b><strong id="radarPlace"></strong><i>後 ↑</i></span>
+    <canvas></canvas>
+  </button>
   <button class="glass" id="nearDoor" hidden></button>
   <button id="toLift" class="glass" hidden>前往電梯</button>
   <section id="lift" class="glass" aria-label="電梯" hidden>
@@ -69,10 +74,12 @@
     <button data-map="0" aria-pressed="true">3D</button><button data-map="1">平面</button><button data-map="2">並排</button>
     <select id="room" aria-label="聚焦房間"></select>
     <button id="cut" aria-pressed="false">低牆</button><button id="snap" aria-pressed="true">吸附</button>
+    <button id="boxSelect" aria-pressed="false">框選</button>
   </div>
   <aside id="decor" class="glass" aria-label="裝修工具" hidden>
     <div class="designRow">
       <select id="zone" aria-label="裝修區域"></select>
+      <button id="layers" title="圖層與自動隱牆" aria-label="圖層與自動隱牆"><i data-icon="layers"></i>圖層</button>
       <button id="undo" title="復原" aria-label="復原"><i data-icon="undo"></i></button>
       <button id="redo" title="重做" aria-label="重做"><i data-icon="redo"></i></button>
       <button id="load" title="匯入方案" aria-label="匯入方案"><i data-icon="load"></i></button>
@@ -108,7 +115,7 @@
   <p><b>電梯</b> 在改後建築的漫遊中可直接前往候梯廳。呼梯後等門打開，向前走進轎廂，再選目的樓層。抵達後按「面向出口」，向前走出。4F 是天台。</p>
   <p><b>設計工作台</b>「平面」可選取、移動和放置家具，並排可同步查看 3D。用房間選單放大單區，低牆模式可看清被外牆遮擋的家具。「繪圖」可點兩下設定線段，或在指定位置加批註及設備。拆改顏色按圖面比對，紅拆藍建，部分分段有差異。</p>
   <p><b>方案</b> 可在本機保存三個版本。每個版本的報價由你填入，圖上量度、通行及用量均依模型估算，只供討論。分享網頁連結不會同步你的私人方案，換裝置請匯出及匯入。</p>
-  <p><b>裝修</b> 選好樓層或花園，按類別、風格或來源篩選，也可用繁簡中文、系列名或貨號搜尋。拖曳預覽能轉動家具，按「放大」可看紋理。點材質色樣可換主材，尺寸與自訂顏色需按「套用尺寸及顏色」。點地面放置後可拖曳移動、旋轉或複製。選好飾面後點牆段或地面，亦可整區套用。切換到漫遊便可走進方案。</p>
+  <p><b>裝修</b> 選好樓層或花園，按類別、風格或來源篩選，也可用繁簡中文、系列名或貨號搜尋。拖曳預覽能轉動家具，按「放大」可看紋理。按「＋GLB」可匯入 2 MB 內的靜態家具外形，原貼圖會移除，放入方案後可一併匯出。點材質色樣可換主材，尺寸與自訂顏色需按「套用尺寸及顏色」。點地面放置後可拖曳移動、旋轉或複製。選好飾面後點牆段或地面，亦可整區套用。切換到漫遊便可走進方案。</p>
   <p>用向下箭頭匯出方案，向上箭頭匯入。可按 Ctrl+Z 復原。選好地磚，可在「自訂鋪貼」設定磚長寬、縫寬、錯縫和角度。</p>
   <details><summary>匯出目前視角至 Blender</summary>
     <p id="renderStatus">在同一視角分別匯出模型與鏡頭。低牆裁切、周邊街景及即時著色效果不會匯出。</p>
@@ -116,7 +123,7 @@
   </details>
   <p><b>整棟</b> 拖曳旋轉，滾輪或雙指縮放。用滑鼠右鍵拖曳或雙指平移。按左右箭頭可切換前院、後院和屋頂視角。</p>
   <p><b>分層</b> 選擇樓層即可移除上蓋，從不同角度查看房間和樓梯。</p>
-  <p><b>漫遊</b> 拖曳環顧，按 WASD、方向鍵或推動搖桿行走。可經門洞和樓梯換層，也可用畫面上的箭頭切換位置。</p>
+  <p><b>漫遊</b> 右下角小地圖上方朝後院，下方朝前院。藍箭頭為你的朝向，扇形為視野，「梯」為樓梯，↕ 為電梯。點地圖可展開或縮回。A、B、C 用於原地對比裝修方案。拖曳環顧，按 WASD、方向鍵或推動搖桿行走。可經門洞和樓梯換層，也可用畫面上的箭頭切換位置。</p>
   <p><b>開關門</b> 點選門扇，或在門前按畫面提示或 E 鍵。站在門的移動範圍內時，退後一步，門就會繼續移動。右上角的門形按鈕可逐扇或整棟開關。</p>
   <p><b>周邊</b> 拖曳旋轉，按左右箭頭切換街景、後院和鳥瞰視角。漫遊時可打開前院大門走到街上。路網參考 OpenStreetMap，小區內的門牌位置、周邊房屋與植栽依影像推估。</p>
   <p><b>核對格局</b> 改後建築保留毛坯飾面。一樓梯底為 WC 預留空間，二、三樓後房各有兩處陽台出入口，天台保留原有房間。電梯及新增牆體為概念示意，未核驗結構及設備尺寸。</p>

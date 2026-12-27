@@ -153,6 +153,7 @@ kbd{border:1px solid #b7c4be;border-radius:5px;padding:1px 5px}
 #library{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#cad7ce transparent;padding:0 3px 3px;flex:1}
 #browse{display:grid;gap:8px}
 .searchBar{position:relative;display:flex;align-items:center}
+#decor #addModel{white-space:nowrap;font-size:12px;padding:0 6px;min-width:55px;background:#e3eee7;margin-left:5px}
 .searchBar svg{position:absolute;left:10px;color:var(--muted);pointer-events:none}
 #query{padding:9px 10px 9px 35px;background:white;border-color:#cfdad3;user-select:text;min-width:0}
 #decor #clearFilters{min-width:48px;font-size:13px;color:var(--green);padding:0 0 0 8px}
@@ -322,4 +323,59 @@ kbd{border:1px solid #b7c4be;border-radius:5px;padding:1px 5px}
   #editBar button{height:31px;padding:0 6px}
   #editBar select{max-width:87px;padding:5px}
   #decor .fields{gap:6px}
+}
+
+#radar{display:none;position:absolute;right:var(--pad);bottom:calc(var(--bottom) + 65px);z-index:3;width:clamp(154px,15vw,214px);height:auto;background:#153e36ed;color:#fff;border-radius:21px;box-shadow:0 6px 24px #071c2055,0 0 0 1px #fff8;padding:4px;overflow:hidden;cursor:zoom-in}
+[data-mode=walk] #radar{display:block}
+#radar span{display:flex;align-items:center;padding:4px 7px 7px;gap:7px;font-size:12px}
+#radar b{background:#dbefe4;color:#204e43;border-radius:6px;padding:2px 6px;font-size:11px}
+#radar strong{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#radar i{margin-left:auto;font-style:normal;white-space:nowrap;color:#d1eadb}
+#radar canvas{display:block;width:100%;height:auto;aspect-ratio:1/1.07;border-radius:6px 6px 17px 17px}
+#radar[aria-expanded=true]{position:fixed;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:min(90vw,410px);cursor:zoom-out;z-index:9;box-shadow:0 0 0 100vmax #10232268}
+#radar[aria-expanded=true] canvas{height:min(73dvh,720px)}
+@media(max-width:900px) and (min-height:521px){
+  #radar{width:137px;bottom:calc(var(--bottom) + 68px)}
+  #radar span{gap:5px;font-size:11px;padding:3px 4px 6px}
+  #radar[aria-expanded=false]:has(+ #nearDoor:not([hidden])){bottom:calc(var(--bottom) + 144px)}
+  #radar[aria-expanded=false]:has(~ #lift:not([hidden])){bottom:calc(var(--bottom) + 190px)}
+  #radar[aria-expanded=false]:has(~ #lift:not([hidden]) #destinations:not([hidden])){bottom:calc(var(--bottom) + 232px)}
+  [data-mode=walk] #tools{top:calc(var(--top) + 190px)}
+}
+@media(max-height:640px){
+  #radar{width:117px;right:12px;bottom:calc(var(--bottom) + 51px)}
+  #radar span{font-size:10px;padding:2px 3px 5px;gap:3px}
+  #radar b{font-size:10px;padding:2px 4px}
+  [data-mode=walk] #storeys{right:auto;left:10px;top:40%}
+  [data-mode=walk] #tools{top:33%}
+  [data-mode=walk]:has(#lift:not([hidden])) #tools{top:var(--top);visibility:hidden}
+}
+
+#walkPlans:not([hidden]){position:absolute;z-index:3;right:var(--pad);top:calc(var(--top) + 120px);padding:3px;display:flex}
+#walkPlans button{height:32px;min-width:35px;font-size:13px;font-weight:600}
+#decor #layers{font-size:13px;font-weight:600;white-space:nowrap}
+#layerList{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#layerList label{display:flex;align-items:center;gap:8px;font-size:14px;background:#eff3ed;border-radius:12px;padding:10px;cursor:pointer}
+#layerList input{width:18px;height:18px;accent-color:var(--green)}
+#layerList label:first-child{grid-column:1/-1}
+#decor .entry input{font:inherit;padding:6px;border-radius:8px;background:#f4f6f2;border:1px solid #d6ddd7}
+#decor .buttons button[aria-pressed=true]{background:var(--green);color:#fff}
+@media(max-width:900px){
+  #walkPlans:not([hidden]){left:var(--pad);right:auto;top:calc(var(--top) + 118px)}
+  #decor #layers i{display:none}
+  #editBar button{padding-inline:5px}
+}
+@media(max-width:380px){
+  #editBar button{font-size:12px;padding:0 4px}
+  #editBar select{max-width:64px}
+  #decor button{min-width:30px}
+}
+@media(max-height:520px){
+  #walkPlans:not([hidden]){top:53px;left:35%;right:auto}
+  [data-mode=walk] #storeys{display:grid;grid-template-columns:1fr 1fr;top:103px;transform:none;border-radius:22px}
+}
+@media(max-height:345px){
+  [data-mode=walk] #storeys{left:106px}
+  [data-mode=walk] #tools{top:74px}
+  #radar{width:104px}
 }
